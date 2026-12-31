@@ -5,20 +5,23 @@ export default function QuoteDisplay({ revealed }) {
           fontSize: "1.5rem",
           letterSpacing: "0.3rem",
           whiteSpace: "pre-wrap",
-          wordBreak: "break-word",
         }}
       >
-        {revealed.split("").map((ch, i) => (
-          <span
-            key={i}
-            style={{
-              display: "inline-block",
-              width: ch === " " ? "1.5rem" : "auto",
-            }}
-          >
-            {ch === " " ? "\u00A0" : ch}
-          </span>
-        ))}
+        {revealed.split(/(\s+)/).map((chunk, i) =>
+          /^\s+$/.test(chunk) ? (
+            chunk
+          ) : (
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {chunk}
+            </span>
+          )
+        )}
       </p>
     );
   }
